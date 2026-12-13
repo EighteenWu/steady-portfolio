@@ -21,23 +21,29 @@ CN_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 
 def fetch_from_lsjz_api(code: str, page_size: int = 95) -> list[dict]:
-    url = (
-        f"https://api.fund.eastmoney.com/f10/lsjz"
-        f"?fundCode={code}&pageIndex=1&pageSize={page_size}"
-    )
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Referer": "https://fundf10.eastmoney.com/",
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-            ),
-        },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-    raw_list = (payload.get("Data") or {}).get("LSJZList") or []
+    pages = (page_size + 19) // 20
+    raw_list = []
+    for page_idx in range(1, pages + 1):
+        url = (
+            f"https://api.fund.eastmoney.com/f10/lsjz"
+            f"?fundCode={code}&pageIndex={page_idx}&pageSize=20"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Referer": "https://fundf10.eastmoney.com/",
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+                ),
+            },
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        chunk = (payload.get("Data") or {}).get("LSJZList") or []
+        if not chunk:
+            break
+        raw_list.extend(chunk)
     rows = []
     for item in raw_list:
         dwjz_str = (item.get("DWJZ") or "").strip()
