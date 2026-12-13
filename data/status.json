@@ -1,0 +1,239 @@
+{
+  "portfolio_name": "10万元低风险稳健资产配置账本",
+  "strategy_tag": "88% 稳健固收 + 12% 红利低波（全生息·无黄金版）",
+  "created_date": "2026-12-13",
+  "review_date": "2027-12-13",
+  "rebalance_config": {
+    "target_fixed_income_pct": 88.0,
+    "target_equity_pct": 12.0,
+    "equity_upper_trigger_pct": 15.0,
+    "equity_lower_trigger_pct": 9.0
+  },
+  "summary": {
+    "as_of_nav_date": "2026-12-11",
+    "total_principal": 100000.0,
+    "total_value": 100000.0,
+    "total_pnl": 0.0,
+    "total_pnl_pct": 0.0,
+    "daily_pnl": 36.96,
+    "daily_pct": 0.037,
+    "fixed_income_value": 88000.0,
+    "equity_value": 12000.0,
+    "fixed_income_pct": 88.0,
+    "equity_pct": 12.0,
+    "live_max_drawdown_pct": 0.0
+  },
+  "rebalance_signal": {
+    "level": "hold",
+    "badge": "🟢 组合健康 · 安心持有",
+    "advice": "当前固收 88.00% : 权益 12.00%，处于目标安全走廊（权益 9%～15%），无需任何操作。"
+  },
+  "holdings": [
+    {
+      "code": "110037",
+      "name": "易方达纯债债券A",
+      "category": "fixed_income",
+      "role": "核心纯债主力",
+      "principal": 70000.0,
+      "target_pct": 70.0,
+      "cost_dwjz": 1.1156,
+      "shares": 62746.5,
+      "nav_date": "2026-12-11",
+      "latest_dwjz": 1.1156,
+      "latest_ljjz": 1.6554,
+      "daily_pct": 0.08,
+      "daily_pnl": 56.47,
+      "position_value": 70000.0,
+      "accumulated_dividend": 0.0,
+      "total_value": 70000.0,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "lock_note": "满1年(2027-12-13)赎回费0.05%，满2年0赎回费",
+      "current_pct": 70.0
+    },
+    {
+      "code": "015822",
+      "name": "易方达中证同业存单AAA指数7天持有",
+      "category": "fixed_income",
+      "role": "灵活固收缓冲",
+      "principal": 18000.0,
+      "target_pct": 18.0,
+      "cost_dwjz": 1.0883,
+      "shares": 16539.56,
+      "nav_date": "2026-12-11",
+      "latest_dwjz": 1.0883,
+      "latest_ljjz": 1.0883,
+      "daily_pct": 0.0,
+      "daily_pnl": 0.0,
+      "position_value": 18000.0,
+      "accumulated_dividend": 0.0,
+      "total_value": 18000.0,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "lock_note": "0申购费，持有满7天后0赎回费，兼作低位补仓预备队",
+      "current_pct": 18.0
+    },
+    {
+      "code": "020602",
+      "name": "易方达中证红利低波动ETF联接发起式A",
+      "category": "equity",
+      "role": "境内高股息增强",
+      "principal": 12000.0,
+      "target_pct": 12.0,
+      "cost_dwjz": 1.1072,
+      "shares": 10838.15,
+      "nav_date": "2026-12-11",
+      "latest_dwjz": 1.1072,
+      "latest_ljjz": 1.2172,
+      "daily_pct": -0.16,
+      "daily_pnl": -19.51,
+      "position_value": 12000.0,
+      "accumulated_dividend": 0.0,
+      "total_value": 12000.0,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "lock_note": "水电/高速/大行高股息，稳吃4.5%+分红现金流",
+      "current_pct": 12.0
+    }
+  ],
+  "live_history": [
+    {
+      "date": "2026-12-11",
+      "total_value": 100000.0,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "fixed_income_pct": 88.0,
+      "equity_pct": 12.0
+    }
+  ],
+  "backtest_90d": {
+    "window_days": 20,
+    "start_date": "2026-11-16",
+    "end_date": "2026-12-11",
+    "return_90d_pct": 0.25,
+    "max_drawdown_90d_pct": -0.397,
+    "equity_only_max_drawdown_90d_pct": -2.644,
+    "series": [
+      {
+        "date": "2026-11-16",
+        "portfolio_value": 100000.0,
+        "equity_only_value": 100000.0,
+        "bond_only_value": 100000.0
+      },
+      {
+        "date": "2026-11-17",
+        "portfolio_value": 100078.5,
+        "equity_only_value": 100061.41,
+        "bond_only_value": 100099.25
+      },
+      {
+        "date": "2026-11-18",
+        "portfolio_value": 100145.42,
+        "equity_only_value": 100342.14,
+        "bond_only_value": 100144.37
+      },
+      {
+        "date": "2026-11-19",
+        "portfolio_value": 100190.24,
+        "equity_only_value": 100228.09,
+        "bond_only_value": 100225.57
+      },
+      {
+        "date": "2026-11-20",
+        "portfolio_value": 100232.35,
+        "equity_only_value": 100526.36,
+        "bond_only_value": 100234.59
+      },
+      {
+        "date": "2026-11-23",
+        "portfolio_value": 100088.12,
+        "equity_only_value": 99482.41,
+        "bond_only_value": 100207.53
+      },
+      {
+        "date": "2026-11-24",
+        "portfolio_value": 100048.12,
+        "equity_only_value": 99096.41,
+        "bond_only_value": 100216.55
+      },
+      {
+        "date": "2026-11-25",
+        "portfolio_value": 99958.19,
+        "equity_only_value": 98964.82,
+        "bond_only_value": 100108.27
+      },
+      {
+        "date": "2026-11-26",
+        "portfolio_value": 99976.54,
+        "equity_only_value": 99657.86,
+        "bond_only_value": 100018.05
+      },
+      {
+        "date": "2026-11-27",
+        "portfolio_value": 99834.43,
+        "equity_only_value": 98736.73,
+        "bond_only_value": 99972.93
+      },
+      {
+        "date": "2026-11-30",
+        "portfolio_value": 99862.55,
+        "equity_only_value": 98350.73,
+        "bond_only_value": 100072.18
+      },
+      {
+        "date": "2026-12-01",
+        "portfolio_value": 99941.05,
+        "equity_only_value": 98517.41,
+        "bond_only_value": 100153.39
+      },
+      {
+        "date": "2026-12-02",
+        "portfolio_value": 99911.73,
+        "equity_only_value": 97982.28,
+        "bond_only_value": 100198.5
+      },
+      {
+        "date": "2026-12-03",
+        "portfolio_value": 99910.67,
+        "equity_only_value": 97868.23,
+        "bond_only_value": 100216.55
+      },
+      {
+        "date": "2026-12-04",
+        "portfolio_value": 99968.57,
+        "equity_only_value": 98350.73,
+        "bond_only_value": 100216.55
+      },
+      {
+        "date": "2026-12-07",
+        "portfolio_value": 100145.58,
+        "equity_only_value": 98745.5,
+        "bond_only_value": 100397.0
+      },
+      {
+        "date": "2026-12-08",
+        "portfolio_value": 100130.84,
+        "equity_only_value": 98517.41,
+        "bond_only_value": 100415.05
+      },
+      {
+        "date": "2026-12-09",
+        "portfolio_value": 100137.15,
+        "equity_only_value": 98096.32,
+        "bond_only_value": 100496.26
+      },
+      {
+        "date": "2026-12-10",
+        "portfolio_value": 100212.94,
+        "equity_only_value": 98254.23,
+        "bond_only_value": 100577.46
+      },
+      {
+        "date": "2026-12-11",
+        "portfolio_value": 100250.84,
+        "equity_only_value": 98096.32,
+        "bond_only_value": 100658.67
+      }
+    ]
+  }
+}
