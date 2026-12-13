@@ -1,0 +1,54 @@
+{
+  "portfolio_name": "10万元低风险稳健资产配置账本",
+  "strategy_tag": "88% 稳健固收 + 12% 红利低波（全生息·无黄金版）",
+  "created_date": "2026-12-13",
+  "review_date": "2027-12-13",
+  "total_principal": 100000.0,
+  "rebalance": {
+    "target_fixed_income_pct": 88.0,
+    "target_equity_pct": 12.0,
+    "equity_upper_trigger_pct": 15.0,
+    "equity_lower_trigger_pct": 9.0
+  },
+  "holdings": [
+    {
+      "code": "110037",
+      "name": "易方达纯债债券A",
+      "category": "fixed_income",
+      "role": "核心纯债主力",
+      "principal": 70000.0,
+      "target_pct": 70.0,
+      "base_nav_date": "2026-12-11",
+      "cost_dwjz": 1.1156,
+      "cost_ljjz": 1.6554,
+      "confirmed_shares": null,
+      "lock_note": "满1年(2027-12-13)赎回费0.05%，满2年0赎回费"
+    },
+    {
+      "code": "015822",
+      "name": "易方达中证同业存单AAA指数7天持有",
+      "category": "fixed_income",
+      "role": "灵活固收缓冲",
+      "principal": 18000.0,
+      "target_pct": 18.0,
+      "base_nav_date": "2026-12-11",
+      "cost_dwjz": 1.0883,
+      "cost_ljjz": 1.0883,
+      "confirmed_shares": null,
+      "lock_note": "0申购费，持有满7天后0赎回费，兼作低位补仓预备队"
+    },
+    {
+      "code": "020602",
+      "name": "易方达中证红利低波动ETF联接发起式A",
+      "category": "equity",
+      "role": "境内高股息增强",
+      "principal": 12000.0,
+      "target_pct": 12.0,
+      "base_nav_date": "2026-12-11",
+      "cost_dwjz": 1.1072,
+      "cost_ljjz": 1.2172,
+      "confirmed_shares": null,
+      "lock_note": "水电/高速/大行高股息，稳吃4.5%+分红现金流"
+    }
+  ]
+}
