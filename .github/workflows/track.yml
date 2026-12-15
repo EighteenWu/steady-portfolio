@@ -2,9 +2,9 @@ name: Track Portfolio NAV
 
 on:
   schedule:
-    # 每个交易日北京时间 21:45 (UTC 13:45) 与次日 06:30 (UTC 22:30) 自动抓取最新基金净值
-    - cron: '45 13 * * 1-5'
-    - cron: '30 22 * * 1-5'
+    # 每个交易日北京时间 21:47 (UTC 13:47) 与次日 06:37 (UTC 22:37) 自动抓取最新基金净值
+    - cron: '47 13 * * 1-5'
+    - cron: '37 22 * * 1-5'
   workflow_dispatch:
 
 permissions:
