@@ -9,6 +9,7 @@ import datetime
 import json
 import pathlib
 import re
+import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -20,26 +21,36 @@ README_PATH = ROOT / "README.md"
 CN_TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 
+def _http_get_text(url: str, headers: dict[str, str], retries: int = 3, timeout: int = 20) -> str:
+    last_exc: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8")
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries:
+                time.sleep(1.5 * attempt)
+    raise RuntimeError(f"GET {url} failed after {retries} attempts: {last_exc}") from last_exc
+
+
 def fetch_from_lsjz_api(code: str, page_size: int = 95) -> list[dict]:
     pages = (page_size + 19) // 20
     raw_list = []
+    headers = {
+        "Referer": "https://fundf10.eastmoney.com/",
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+        ),
+    }
     for page_idx in range(1, pages + 1):
         url = (
             f"https://api.fund.eastmoney.com/f10/lsjz"
             f"?fundCode={code}&pageIndex={page_idx}&pageSize=20"
         )
-        req = urllib.request.Request(
-            url,
-            headers={
-                "Referer": "https://fundf10.eastmoney.com/",
-                "User-Agent": (
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-                ),
-            },
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+        payload = json.loads(_http_get_text(url, headers=headers))
         chunk = (payload.get("Data") or {}).get("LSJZList") or []
         if not chunk:
             break
@@ -69,12 +80,10 @@ def fetch_from_lsjz_api(code: str, page_size: int = 95) -> list[dict]:
 
 def fetch_from_pingzhong_js(code: str, limit: int = 95) -> list[dict]:
     url = f"https://fund.eastmoney.com/pingzhongdata/{code}.js"
-    req = urllib.request.Request(
+    js_text = _http_get_text(
         url,
         headers={"User-Agent": "Mozilla/5.0", "Referer": "https://fund.eastmoney.com/"},
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        js_text = resp.read().decode("utf-8")
 
     m_net = re.search(r"Data_netWorthTrend\s*=\s*(\[.*?\]);", js_text, re.S)
     m_ac = re.search(r"Data_ACWorthTrend\s*=\s*(\[.*?\]);", js_text, re.S)
@@ -112,16 +121,24 @@ def fetch_from_pingzhong_js(code: str, limit: int = 95) -> list[dict]:
 
 
 def fetch_fund_history(code: str) -> list[dict]:
+    lsjz_rows: list[dict] = []
+    js_rows: list[dict] = []
     try:
-        rows = fetch_from_lsjz_api(code, page_size=95)
-        if rows:
-            return rows
+        lsjz_rows = fetch_from_lsjz_api(code, page_size=95)
     except Exception as exc:
-        print(f"[WARN] Primary API failed for {code}: {exc}, trying fallback...")
-    rows = fetch_from_pingzhong_js(code, limit=95)
-    if not rows:
-        raise RuntimeError(f"No NAV rows fetched for {code}")
-    return rows
+        print(f"[WARN] Primary lsjz API failed for {code}: {exc}")
+
+    try:
+        js_rows = fetch_from_pingzhong_js(code, limit=95)
+    except Exception as exc:
+        print(f"[WARN] Fallback pingzhong JS failed for {code}: {exc}")
+
+    if not lsjz_rows and not js_rows:
+        raise RuntimeError(f"No NAV rows fetched for {code} from either API")
+
+    merged = {r["date"]: r for r in js_rows}
+    merged.update({r["date"]: r for r in lsjz_rows})
+    return [merged[d] for d in sorted(merged.keys())]
 
 
 def calc_max_drawdown_pct(values: list[float]) -> float:
@@ -262,7 +279,41 @@ def update_readme(status: dict) -> None:
     else:
         new_readme = readme_text + "\n\n" + block + "\n"
 
-    README_PATH.write_text(new_readme, encoding="utf-8")
+    README_PATH.write_text(new_readme, encoding="utf-8", newline="\n")
+
+
+def calc_holding_snapshot(h: dict, latest: dict, prev: dict | None) -> dict:
+    """Compute dividend-adjusted position valuation and daily PnL for one holding."""
+    principal = float(h["principal"])
+    cost_dwjz = float(h["cost_dwjz"])
+    cost_ljjz = float(h.get("cost_ljjz") or cost_dwjz)
+    shares = (
+        float(h["confirmed_shares"])
+        if h.get("confirmed_shares")
+        else (principal / cost_dwjz)
+    )
+    position_value = shares * latest["dwjz"]
+    div_per_share = max(
+        0.0, (latest["ljjz"] - cost_ljjz) - (latest["dwjz"] - cost_dwjz)
+    )
+    cash_dividend = shares * div_per_share
+    total_value = position_value + cash_dividend
+    pnl = total_value - principal
+    pnl_pct = (pnl / principal * 100.0) if principal > 0 else 0.0
+    daily_diff = (latest["ljjz"] - prev["ljjz"]) if prev is not None else 0.0
+    daily_pnl = shares * daily_diff
+    return {
+        "principal": round(principal, 2),
+        "cost_dwjz": cost_dwjz,
+        "cost_ljjz": cost_ljjz,
+        "shares": round(shares, 2),
+        "position_value": round(position_value, 2),
+        "cash_dividend": round(cash_dividend, 2),
+        "total_value": round(total_value, 2),
+        "pnl": round(pnl, 2),
+        "pnl_pct": round(pnl_pct, 3),
+        "daily_pnl": round(daily_pnl, 2),
+    }
 
 
 def main() -> None:
@@ -273,33 +324,38 @@ def main() -> None:
     for h in holdings_cfg:
         histories[h["code"]] = fetch_fund_history(h["code"])
 
+    common_dates = sorted(
+        set.intersection(*(set(r["date"] for r in histories[h["code"]]) for h in holdings_cfg))
+    )
+    align_date = None
+    if common_dates:
+        common_latest = common_dates[-1]
+        max_extra_rows = max(
+            sum(1 for r in histories[h["code"]] if r["date"] > common_latest)
+            for h in holdings_cfg
+        )
+        if max_extra_rows <= 1:
+            align_date = common_latest
+            if max_extra_rows == 1:
+                per_fund = ", ".join(
+                    f"{h['code']}:{histories[h['code']][-1]['date']}" for h in holdings_cfg
+                )
+                print(
+                    f"[WAIT] Partial NAV disclosure ({per_fund}); "
+                    f"holding at aligned trading date {align_date} until all funds publish."
+                )
+
     evaluated = []
     for h in holdings_cfg:
         code = h["code"]
-        rows = histories[code]
+        rows = (
+            [r for r in histories[code] if r["date"] <= align_date]
+            if align_date
+            else histories[code]
+        ) or histories[code]
         latest = rows[-1]
-        prev = rows[-2] if len(rows) >= 2 else latest
-
-        principal = float(h["principal"])
-        cost_dwjz = float(h["cost_dwjz"])
-        cost_ljjz = float(h.get("cost_ljjz") or cost_dwjz)
-        shares = (
-            float(h["confirmed_shares"])
-            if h.get("confirmed_shares")
-            else (principal / cost_dwjz)
-        )
-
-        position_value = shares * latest["dwjz"]
-        div_per_share = max(
-            0.0, (latest["ljjz"] - cost_ljjz) - (latest["dwjz"] - cost_dwjz)
-        )
-        cash_dividend = shares * div_per_share
-        total_value = position_value + cash_dividend
-        pnl = total_value - principal
-        pnl_pct = (pnl / principal * 100.0) if principal > 0 else 0.0
-
-        daily_diff = (latest["ljjz"] - prev["ljjz"]) if len(rows) >= 2 else 0.0
-        daily_pnl = shares * daily_diff
+        prev = rows[-2] if len(rows) >= 2 else None
+        snap = calc_holding_snapshot(h, latest, prev)
 
         evaluated.append(
             {
@@ -307,20 +363,22 @@ def main() -> None:
                 "name": h["name"],
                 "category": h["category"],
                 "role": h["role"],
-                "principal": round(principal, 2),
+                "principal": snap["principal"],
                 "target_pct": float(h["target_pct"]),
-                "cost_dwjz": cost_dwjz,
-                "shares": round(shares, 2),
+                "cost_dwjz": snap["cost_dwjz"],
+                "cost_ljjz": snap["cost_ljjz"],
+                "confirmed_shares": h.get("confirmed_shares"),
+                "shares": snap["shares"],
                 "nav_date": latest["date"],
                 "latest_dwjz": latest["dwjz"],
                 "latest_ljjz": latest["ljjz"],
                 "daily_pct": latest["daily_pct"],
-                "daily_pnl": round(daily_pnl, 2),
-                "position_value": round(position_value, 2),
-                "accumulated_dividend": round(cash_dividend, 2),
-                "total_value": round(total_value, 2),
-                "pnl": round(pnl, 2),
-                "pnl_pct": round(pnl_pct, 3),
+                "daily_pnl": snap["daily_pnl"],
+                "position_value": snap["position_value"],
+                "accumulated_dividend": snap["cash_dividend"],
+                "total_value": snap["total_value"],
+                "pnl": snap["pnl"],
+                "pnl_pct": snap["pnl_pct"],
                 "lock_note": h.get("lock_note", ""),
             }
         )
@@ -388,7 +446,41 @@ def main() -> None:
         except Exception:
             prev_live_history = []
 
-    hist_by_date = {item["date"]: item for item in prev_live_history if "date" in item}
+    hist_by_date = {
+        item["date"]: item
+        for item in prev_live_history
+        if item.get("date") and item["date"] <= as_of_nav_date
+    }
+    live_start_date = min(
+        h.get("base_nav_date") or portfolio["created_date"] for h in holdings_cfg
+    )
+    row_maps = {
+        h["code"]: {r["date"]: r for r in histories[h["code"]]} for h in holdings_cfg
+    }
+    for d in common_dates:
+        if live_start_date <= d <= as_of_nav_date:
+            day_fixed = 0.0
+            day_equity = 0.0
+            for h in holdings_cfg:
+                snap = calc_holding_snapshot(h, row_maps[h["code"]][d], None)
+                if h["category"] == "fixed_income":
+                    day_fixed += snap["total_value"]
+                else:
+                    day_equity += snap["total_value"]
+            day_total = day_fixed + day_equity
+            day_pnl = day_total - total_principal
+            day_pnl_pct = (day_pnl / total_principal * 100.0) if total_principal > 0 else 0.0
+            day_fixed_pct = (day_fixed / day_total * 100.0) if day_total > 0 else 88.0
+            day_equity_pct = (day_equity / day_total * 100.0) if day_total > 0 else 12.0
+            hist_by_date[d] = {
+                "date": d,
+                "total_value": round(day_total, 2),
+                "pnl": round(day_pnl, 2),
+                "pnl_pct": round(day_pnl_pct, 3),
+                "fixed_income_pct": round(day_fixed_pct, 2),
+                "equity_pct": round(day_equity_pct, 2),
+            }
+
     hist_by_date[as_of_nav_date] = {
         "date": as_of_nav_date,
         "total_value": round(total_value, 2),
@@ -431,8 +523,8 @@ def main() -> None:
     STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
     DOCS_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     json_bytes = (json.dumps(status, ensure_ascii=False, indent=2) + "\n")
-    STATUS_PATH.write_text(json_bytes, encoding="utf-8")
-    DOCS_DATA_PATH.write_text(json_bytes, encoding="utf-8")
+    STATUS_PATH.write_text(json_bytes, encoding="utf-8", newline="\n")
+    DOCS_DATA_PATH.write_text(json_bytes, encoding="utf-8", newline="\n")
     update_readme(status)
     print(
         f"[OK] Updated portfolio as of {as_of_nav_date}: "

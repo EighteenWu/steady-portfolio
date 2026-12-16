@@ -60,4 +60,4 @@
 当你在基金 App 看到精确的**确认份额**或**分批定投后的平均成本净值**时，只需在 GitHub 网页直接点击编辑 [`data/portfolio.json`](./data/portfolio.json)：
 
 - 修改对应基金的 `"cost_dwjz"`（持仓成本单价）或直接填入 `"confirmed_shares": 62746.50`（真实确认份额）；
-- 保存提交后，进入仓库顶部的 **Actions → Track Portfolio NAV → Run workflow** 手动点一次运行，网页看板与本页账本将在 15 秒内自动按最新数据重算刷新。
+- 直接点击 Commit 保存提交即可（仓库已配置自动监听，修改持仓配置后无需手动点 Actions，约 20 秒内会自动重算并刷新网页看板与本页账本）。

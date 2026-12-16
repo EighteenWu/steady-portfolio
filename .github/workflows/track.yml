@@ -2,28 +2,43 @@ name: Track Portfolio NAV
 
 on:
   schedule:
-    # 每个交易日北京时间 21:47 (UTC 13:47) 与次日 06:37 (UTC 22:37) 自动抓取最新基金净值
-    - cron: '47 13 * * 1-5'
-    - cron: '37 22 * * 1-5'
+    # 避开整点/半点队列拥堵，在晚间净值披露窗口与次日早盘高频错峰轮询（均为北京时间）
+    # 交易日当晚 20:18, 21:07, 21:43, 22:26, 23:14
+    - cron: '18 12 * * 1-5'
+    - cron: '07 13 * * 1-5'
+    - cron: '43 13 * * 1-5'
+    - cron: '26 14 * * 1-5'
+    - cron: '14 15 * * 1-5'
+    # 次日凌晨与早间兜底（UTC 16:38/19:22/22:44 对应 00:38/03:22/06:44；周二至周六 08:36/10:22）
+    - cron: '38 16 * * 1-5'
+    - cron: '22 19 * * 1-5'
+    - cron: '44 22 * * 1-5'
+    - cron: '36 0 * * 2-6'
+    - cron: '22 2 * * 2-6'
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/portfolio.json'
+      - 'scripts/update_portfolio.py'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: track-portfolio-nav
+  cancel-in-progress: false
 
 jobs:
   update-nav:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        uses: actions/checkout@v7
 
       - name: Fetch latest fund NAVs and update ledger
-        run: python scripts/update_portfolio.py
+        run: python3 scripts/update_portfolio.py
 
       - name: Commit and push if NAV updated
         run: |
@@ -33,6 +48,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new NAV changes to commit."
           else
-            git commit -m "chore(nav): auto update portfolio NAV ($(date -u +'%Y-%m-%d'))"
+            NAV_DATE=$(python3 -c "import json; print(json.load(open('data/status.json', encoding='utf-8'))['summary']['as_of_nav_date'])")
+            git commit -m "chore(nav): auto update portfolio NAV (${NAV_DATE})"
+            git pull --rebase --autostash origin main
             git push
           fi

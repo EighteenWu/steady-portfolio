@@ -652,6 +652,231 @@
 
     window.addEventListener('resize', renderChart);
 
+    const round2 = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+    const round3 = (v) => Math.round((Number(v) + Number.EPSILON) * 1000) / 1000;
+
+    function toCnDateStr(ms) {
+      return new Date(Number(ms) + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+
+    function calcMaxDrawdownPct(values) {
+      let peak = 0;
+      let maxDd = 0;
+      for (const v of values) {
+        if (v > peak) peak = v;
+        if (peak > 0) {
+          const dd = ((v - peak) / peak) * 100;
+          if (dd < maxDd) maxDd = dd;
+        }
+      }
+      return round3(maxDd);
+    }
+
+    function loadPingzhongFund(code) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          script.remove();
+          reject(new Error('timeout'));
+        }, 8000);
+
+        window.Data_netWorthTrend = undefined;
+        window.Data_ACWorthTrend = undefined;
+
+        script.src = `https://fund.eastmoney.com/pingzhongdata/${code}.js?t=${Date.now()}`;
+        script.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          const netList = Array.isArray(window.Data_netWorthTrend) ? window.Data_netWorthTrend : [];
+          const acList = Array.isArray(window.Data_ACWorthTrend) ? window.Data_ACWorthTrend : [];
+          script.remove();
+
+          const acMap = {};
+          for (const pair of acList) {
+            if (Array.isArray(pair) && pair.length >= 2 && pair[1] !== null && pair[1] !== undefined) {
+              acMap[toCnDateStr(pair[0])] = Number(pair[1]);
+            }
+          }
+          const byDate = {};
+          for (const pt of netList.slice(-95)) {
+            const dt = toCnDateStr(pt.x);
+            const dwjz = Number(pt.y);
+            byDate[dt] = {
+              date: dt,
+              dwjz,
+              ljjz: acMap[dt] !== undefined ? acMap[dt] : dwjz,
+              daily_pct: Number(pt.equityReturn || 0)
+            };
+          }
+          resolve(byDate);
+        };
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          script.remove();
+          reject(new Error('load failed'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function tryRealtimeNavUpgrade(data) {
+      try {
+        const todayCn = toCnDateStr(Date.now());
+        if (!data?.summary?.as_of_nav_date || data.summary.as_of_nav_date >= todayCn) return;
+
+        const histories = {};
+        for (const h of data.holdings || []) {
+          histories[h.code] = await loadPingzhongFund(h.code);
+        }
+
+        const codes = (data.holdings || []).map(h => h.code);
+        if (!codes.length) return;
+        const commonDates = Object.keys(histories[codes[0]] || {})
+          .filter(d => codes.every(c => histories[c] && histories[c][d]))
+          .sort();
+
+        if (!commonDates.length) return;
+        const commonLatest = commonDates[commonDates.length - 1];
+        const oldAsOf = data.summary.as_of_nav_date;
+        if (commonLatest <= oldAsOf) return;
+
+        const prevDate = commonDates.length >= 2 ? commonDates[commonDates.length - 2] : commonLatest;
+        const calcHoldVal = (h, row) => {
+          const shares = h.confirmed_shares ? Number(h.confirmed_shares) : (Number(h.principal) / Number(h.cost_dwjz));
+          const costLjjz = Number(h.cost_ljjz || h.cost_dwjz);
+          const posVal = shares * row.dwjz;
+          const divPerShare = Math.max(0, (row.ljjz - costLjjz) - (row.dwjz - Number(h.cost_dwjz)));
+          const cashDiv = shares * divPerShare;
+          return { shares, posVal, cashDiv, totalVal: round2(posVal + cashDiv) };
+        };
+
+        let totalValue = 0;
+        let totalDailyPnl = 0;
+        let fixedVal = 0;
+        let equityVal = 0;
+        const totalPrincipal = Number(data.summary.total_principal);
+
+        for (const h of data.holdings) {
+          const latest = histories[h.code][commonLatest];
+          const prev = histories[h.code][prevDate];
+          const snap = calcHoldVal(h, latest);
+          const dailyPnl = round2(snap.shares * (latest.ljjz - prev.ljjz));
+          const pnl = round2(snap.totalVal - Number(h.principal));
+          const pnlPct = Number(h.principal) > 0 ? round3((pnl / Number(h.principal)) * 100) : 0;
+
+          h.nav_date = latest.date;
+          h.latest_dwjz = latest.dwjz;
+          h.latest_ljjz = latest.ljjz;
+          h.daily_pct = latest.daily_pct;
+          h.daily_pnl = dailyPnl;
+          h.position_value = round2(snap.posVal);
+          h.accumulated_dividend = round2(snap.cashDiv);
+          h.total_value = snap.totalVal;
+          h.pnl = pnl;
+          h.pnl_pct = pnlPct;
+
+          totalValue += snap.totalVal;
+          totalDailyPnl += dailyPnl;
+          if (h.category === 'fixed_income') fixedVal += snap.totalVal;
+          else equityVal += snap.totalVal;
+        }
+
+        totalValue = round2(totalValue);
+        totalDailyPnl = round2(totalDailyPnl);
+        const totalPnl = round2(totalValue - totalPrincipal);
+        const totalPnlPct = totalPrincipal > 0 ? round3((totalPnl / totalPrincipal) * 100) : 0;
+        const prevTotal = totalValue - totalDailyPnl;
+        const totalDailyPct = prevTotal > 0 ? round3((totalDailyPnl / prevTotal) * 100) : 0;
+        const fixedPct = totalValue > 0 ? round2((fixedVal / totalValue) * 100) : 88;
+        const equityPct = totalValue > 0 ? round2((equityVal / totalValue) * 100) : 12;
+
+        for (const h of data.holdings) {
+          h.current_pct = totalValue > 0 ? round2((h.total_value / totalValue) * 100) : h.target_pct;
+        }
+
+        const rebCfg = data.rebalance_config || { target_equity_pct: 12, equity_upper_trigger_pct: 15, equity_lower_trigger_pct: 9 };
+        const targetEq = Number(rebCfg.target_equity_pct);
+        const upperEq = Number(rebCfg.equity_upper_trigger_pct);
+        const lowerEq = Number(rebCfg.equity_lower_trigger_pct);
+
+        if (equityPct >= upperEq) {
+          const trimAmt = Math.round(equityVal - (totalValue * targetEq) / 100);
+          data.rebalance_signal = {
+            level: 'trim',
+            badge: '🟠 触发止盈再平衡',
+            advice: `红利低波仓位已升至 ${equityPct.toFixed(2)}%（达到 ≥${upperEq.toFixed(0)}% 止盈线），建议赎回约 ¥${trimAmt.toLocaleString()} 转入 015822 同业存单锁定收益。`
+          };
+        } else if (equityPct <= lowerEq) {
+          const addAmt = Math.round((totalValue * targetEq) / 100 - equityVal);
+          data.rebalance_signal = {
+            level: 'add',
+            badge: '🔵 触发低位补仓',
+            advice: `红利低波回撤后占比降至 ${equityPct.toFixed(2)}%（触及 ≤${lowerEq.toFixed(0)}% 补仓线），建议从 015822 同业存单抽出约 ¥${addAmt.toLocaleString()} 低位补仓至 ${targetEq.toFixed(0)}%。`
+          };
+        } else {
+          data.rebalance_signal = {
+            level: 'hold',
+            badge: '🟢 组合健康 · 安心持有',
+            advice: `当前固收 ${fixedPct.toFixed(2)}% : 权益 ${equityPct.toFixed(2)}%，处于目标安全走廊（权益 ${lowerEq.toFixed(0)}%～${upperEq.toFixed(0)}%），无需任何操作。`
+          };
+        }
+
+        const histMap = {};
+        for (const pt of data.live_history || []) {
+          if (pt && pt.date) histMap[pt.date] = pt;
+        }
+        for (const d of commonDates) {
+          if (d > oldAsOf && d <= commonLatest) {
+            let df = 0, de = 0;
+            for (const h of data.holdings) {
+              const snap = calcHoldVal(h, histories[h.code][d]);
+              if (h.category === 'fixed_income') df += snap.totalVal;
+              else de += snap.totalVal;
+            }
+            const dtVal = round2(df + de);
+            const dtPnl = round2(dtVal - totalPrincipal);
+            histMap[d] = {
+              date: d,
+              total_value: dtVal,
+              pnl: dtPnl,
+              pnl_pct: totalPrincipal > 0 ? round3((dtPnl / totalPrincipal) * 100) : 0,
+              fixed_income_pct: dtVal > 0 ? round2((df / dtVal) * 100) : 88,
+              equity_pct: dtVal > 0 ? round2((de / dtVal) * 100) : 12
+            };
+          }
+        }
+        data.live_history = Object.keys(histMap).sort().map(k => histMap[k]);
+
+        data.summary.as_of_nav_date = commonLatest;
+        data.summary.total_value = totalValue;
+        data.summary.total_pnl = totalPnl;
+        data.summary.total_pnl_pct = totalPnlPct;
+        data.summary.daily_pnl = totalDailyPnl;
+        data.summary.daily_pct = totalDailyPct;
+        data.summary.fixed_income_value = round2(fixedVal);
+        data.summary.equity_value = round2(equityVal);
+        data.summary.fixed_income_pct = fixedPct;
+        data.summary.equity_pct = equityPct;
+        data.summary.live_max_drawdown_pct = calcMaxDrawdownPct(data.live_history.map(pt => pt.total_value));
+
+        renderSummary(data);
+        renderDonut(data.holdings);
+        renderHoldings(data.holdings);
+        if ((data.live_history || []).length >= 5) {
+          switchChart('live');
+        } else {
+          renderChart();
+        }
+        document.getElementById('nav-date').textContent = `最新净值基准日：${data.summary.as_of_nav_date}（实时同步）`;
+      } catch (_) {}
+    }
+
     fetch('./data.json?t=' + Date.now())
       .then(r => r.json())
       .then(data => {
@@ -664,6 +889,7 @@
         } else {
           switchChart('sim');
         }
+        tryRealtimeNavUpgrade(data);
       })
       .catch(err => {
         document.getElementById('reb-badge').textContent = '等待首次净值数据生成';
