@@ -10,23 +10,23 @@
     "equity_lower_trigger_pct": 9.0
   },
   "summary": {
-    "as_of_nav_date": "2026-12-25",
+    "as_of_nav_date": "2026-12-28",
     "total_principal": 100000.0,
-    "total_value": 100095.04,
-    "total_pnl": 95.04,
-    "total_pnl_pct": 0.095,
-    "daily_pnl": 40.79,
-    "daily_pct": 0.041,
-    "fixed_income_value": 88019.17,
-    "equity_value": 12075.87,
-    "fixed_income_pct": 87.94,
-    "equity_pct": 12.06,
+    "total_value": 100181.79,
+    "total_pnl": 181.79,
+    "total_pnl_pct": 0.182,
+    "daily_pnl": 86.75,
+    "daily_pct": 0.087,
+    "fixed_income_value": 88064.74,
+    "equity_value": 12117.05,
+    "fixed_income_pct": 87.9,
+    "equity_pct": 12.1,
     "live_max_drawdown_pct": -0.388
   },
   "rebalance_signal": {
     "level": "hold",
     "badge": "🟢 组合健康 · 安心持有",
-    "advice": "当前固收 87.94% : 权益 12.06%，处于目标安全走廊（权益 9%～15%），无需任何操作。"
+    "advice": "当前固收 87.90% : 权益 12.10%，处于目标安全走廊（权益 9%～15%），无需任何操作。"
   },
   "holdings": [
     {
@@ -40,18 +40,18 @@
       "cost_ljjz": 1.6554,
       "confirmed_shares": null,
       "shares": 62746.5,
-      "nav_date": "2026-12-25",
-      "latest_dwjz": 1.1158,
-      "latest_ljjz": 1.6556,
-      "daily_pct": -0.03,
-      "daily_pnl": -18.82,
-      "position_value": 70012.55,
+      "nav_date": "2026-12-28",
+      "latest_dwjz": 1.1165,
+      "latest_ljjz": 1.6563,
+      "daily_pct": 0.06,
+      "daily_pnl": 43.92,
+      "position_value": 70056.47,
       "accumulated_dividend": 0.0,
-      "total_value": 70012.55,
-      "pnl": 12.55,
-      "pnl_pct": 0.018,
+      "total_value": 70056.47,
+      "pnl": 56.47,
+      "pnl_pct": 0.081,
       "lock_note": "满1年(2027-12-13)赎回费0.05%，满2年0赎回费",
-      "current_pct": 69.95
+      "current_pct": 69.93
     },
     {
       "code": "015822",
@@ -64,18 +64,18 @@
       "cost_ljjz": 1.0883,
       "confirmed_shares": null,
       "shares": 16539.56,
-      "nav_date": "2026-12-25",
-      "latest_dwjz": 1.0887,
-      "latest_ljjz": 1.0887,
-      "daily_pct": 0.0,
-      "daily_pnl": 0.0,
-      "position_value": 18006.62,
+      "nav_date": "2026-12-28",
+      "latest_dwjz": 1.0888,
+      "latest_ljjz": 1.0888,
+      "daily_pct": 0.01,
+      "daily_pnl": 1.65,
+      "position_value": 18008.27,
       "accumulated_dividend": 0.0,
-      "total_value": 18006.62,
-      "pnl": 6.62,
-      "pnl_pct": 0.037,
+      "total_value": 18008.27,
+      "pnl": 8.27,
+      "pnl_pct": 0.046,
       "lock_note": "0申购费，持有满7天后0赎回费，兼作低位补仓预备队",
-      "current_pct": 17.99
+      "current_pct": 17.98
     },
     {
       "code": "020602",
@@ -88,18 +88,18 @@
       "cost_ljjz": 1.2172,
       "confirmed_shares": null,
       "shares": 10838.15,
-      "nav_date": "2026-12-25",
-      "latest_dwjz": 1.1142,
-      "latest_ljjz": 1.2242,
-      "daily_pct": 0.5,
-      "daily_pnl": 59.61,
-      "position_value": 12075.87,
+      "nav_date": "2026-12-28",
+      "latest_dwjz": 1.118,
+      "latest_ljjz": 1.228,
+      "daily_pct": 0.34,
+      "daily_pnl": 41.18,
+      "position_value": 12117.05,
       "accumulated_dividend": 0.0,
-      "total_value": 12075.87,
-      "pnl": 75.87,
-      "pnl_pct": 0.632,
+      "total_value": 12117.05,
+      "pnl": 117.05,
+      "pnl_pct": 0.975,
       "lock_note": "水电/高速/大行高股息，稳吃4.5%+分红现金流",
-      "current_pct": 12.06
+      "current_pct": 12.1
     }
   ],
   "live_history": [
@@ -190,555 +190,563 @@
       "pnl_pct": 0.095,
       "fixed_income_pct": 87.94,
       "equity_pct": 12.06
+    },
+    {
+      "date": "2026-12-28",
+      "total_value": 100181.79,
+      "pnl": 181.79,
+      "pnl_pct": 0.182,
+      "fixed_income_pct": 87.9,
+      "equity_pct": 12.1
     }
   ],
   "backtest_90d": {
     "window_days": 90,
-    "start_date": "2026-08-14",
-    "end_date": "2026-12-25",
-    "return_90d_pct": 1.78,
+    "start_date": "2026-08-17",
+    "end_date": "2026-12-28",
+    "return_90d_pct": 1.83,
     "max_drawdown_90d_pct": -0.407,
     "equity_only_max_drawdown_90d_pct": -3.458,
     "series": [
       {
-        "date": "2026-08-14",
+        "date": "2026-08-17",
         "portfolio_value": 100000.0,
         "equity_only_value": 100000.0,
         "bond_only_value": 100000.0
       },
       {
-        "date": "2026-08-17",
-        "portfolio_value": 100044.91,
-        "equity_only_value": 100255.54,
-        "bond_only_value": 100017.98
-      },
-      {
         "date": "2026-08-18",
-        "portfolio_value": 100131.52,
-        "equity_only_value": 100596.25,
-        "bond_only_value": 100080.93
+        "portfolio_value": 100086.5,
+        "equity_only_value": 100339.85,
+        "bond_only_value": 100062.93
       },
       {
         "date": "2026-08-19",
-        "portfolio_value": 100248.92,
-        "equity_only_value": 101731.97,
-        "bond_only_value": 100053.95
+        "portfolio_value": 100203.55,
+        "equity_only_value": 101472.67,
+        "bond_only_value": 100035.96
       },
       {
         "date": "2026-08-20",
-        "portfolio_value": 100299.85,
-        "equity_only_value": 102299.83,
-        "bond_only_value": 100026.98
+        "portfolio_value": 100254.3,
+        "equity_only_value": 102039.08,
+        "bond_only_value": 100008.99
       },
       {
         "date": "2026-08-21",
-        "portfolio_value": 100225.31,
-        "equity_only_value": 101836.08,
-        "bond_only_value": 100000.0
+        "portfolio_value": 100179.92,
+        "equity_only_value": 101576.51,
+        "bond_only_value": 99982.02
       },
       {
         "date": "2026-08-24",
-        "portfolio_value": 100388.53,
-        "equity_only_value": 102867.69,
-        "bond_only_value": 100053.95
+        "portfolio_value": 100342.81,
+        "equity_only_value": 102605.49,
+        "bond_only_value": 100035.96
       },
       {
         "date": "2026-08-25",
-        "portfolio_value": 100381.2,
-        "equity_only_value": 102754.12,
-        "bond_only_value": 100062.94
+        "portfolio_value": 100335.51,
+        "equity_only_value": 102492.21,
+        "bond_only_value": 100044.95
       },
       {
         "date": "2026-08-26",
-        "portfolio_value": 100411.77,
-        "equity_only_value": 103113.76,
-        "bond_only_value": 100044.96
+        "portfolio_value": 100365.97,
+        "equity_only_value": 102850.94,
+        "bond_only_value": 100026.97
       },
       {
         "date": "2026-08-27",
-        "portfolio_value": 100305.86,
-        "equity_only_value": 102545.9,
-        "bond_only_value": 99991.01
+        "portfolio_value": 100260.25,
+        "equity_only_value": 102284.53,
+        "bond_only_value": 99973.03
       },
       {
         "date": "2026-08-28",
-        "portfolio_value": 100310.83,
-        "equity_only_value": 102678.4,
-        "bond_only_value": 99973.02
+        "portfolio_value": 100265.18,
+        "equity_only_value": 102416.69,
+        "bond_only_value": 99955.05
       },
       {
         "date": "2026-08-31",
-        "portfolio_value": 100409.12,
-        "equity_only_value": 103378.76,
-        "bond_only_value": 99991.01
+        "portfolio_value": 100363.26,
+        "equity_only_value": 103115.26,
+        "bond_only_value": 99973.03
       },
       {
         "date": "2026-09-01",
-        "portfolio_value": 100596.28,
-        "equity_only_value": 104571.27,
-        "bond_only_value": 100053.95
+        "portfolio_value": 100550.04,
+        "equity_only_value": 104304.73,
+        "bond_only_value": 100035.96
       },
       {
         "date": "2026-09-02",
-        "portfolio_value": 100506.47,
-        "equity_only_value": 103927.69,
-        "bond_only_value": 100035.97
+        "portfolio_value": 100460.43,
+        "equity_only_value": 103662.8,
+        "bond_only_value": 100017.98
       },
       {
         "date": "2026-09-03",
-        "portfolio_value": 100535.67,
-        "equity_only_value": 103842.51,
-        "bond_only_value": 100089.92
+        "portfolio_value": 100489.65,
+        "equity_only_value": 103577.83,
+        "bond_only_value": 100071.92
       },
       {
         "date": "2026-09-04",
-        "portfolio_value": 100595.34,
-        "equity_only_value": 104287.34,
-        "bond_only_value": 100098.91
+        "portfolio_value": 100549.19,
+        "equity_only_value": 104021.52,
+        "bond_only_value": 100080.91
       },
       {
         "date": "2026-09-07",
-        "portfolio_value": 100509.75,
-        "equity_only_value": 103350.37,
-        "bond_only_value": 100134.88
+        "portfolio_value": 100463.87,
+        "equity_only_value": 103086.94,
+        "bond_only_value": 100116.87
       },
       {
         "date": "2026-09-08",
-        "portfolio_value": 100625.59,
-        "equity_only_value": 104315.73,
-        "bond_only_value": 100134.88
+        "portfolio_value": 100579.42,
+        "equity_only_value": 104049.84,
+        "bond_only_value": 100116.87
       },
       {
         "date": "2026-09-09",
-        "portfolio_value": 100662.46,
-        "equity_only_value": 104609.12,
-        "bond_only_value": 100134.88
+        "portfolio_value": 100616.2,
+        "equity_only_value": 104342.49,
+        "bond_only_value": 100116.87
       },
       {
         "date": "2026-09-10",
-        "portfolio_value": 100701.07,
-        "equity_only_value": 104930.91,
-        "bond_only_value": 100134.88
+        "portfolio_value": 100654.71,
+        "equity_only_value": 104663.46,
+        "bond_only_value": 100116.87
       },
       {
         "date": "2026-09-11",
-        "portfolio_value": 100577.18,
-        "equity_only_value": 104003.41,
-        "bond_only_value": 100116.9
+        "portfolio_value": 100531.11,
+        "equity_only_value": 103738.32,
+        "bond_only_value": 100098.89
       },
       {
         "date": "2026-09-14",
-        "portfolio_value": 100628.3,
-        "equity_only_value": 104363.05,
-        "bond_only_value": 100125.89
+        "portfolio_value": 100582.11,
+        "equity_only_value": 104097.05,
+        "bond_only_value": 100107.88
       },
       {
         "date": "2026-09-15",
-        "portfolio_value": 100548.37,
-        "equity_only_value": 103539.66,
-        "bond_only_value": 100152.86
+        "portfolio_value": 100502.43,
+        "equity_only_value": 103275.75,
+        "bond_only_value": 100134.86
       },
       {
         "date": "2026-09-16",
-        "portfolio_value": 100470.62,
-        "equity_only_value": 102839.3,
-        "bond_only_value": 100161.86
+        "portfolio_value": 100424.9,
+        "equity_only_value": 102577.17,
+        "bond_only_value": 100143.85
       },
       {
         "date": "2026-09-17",
-        "portfolio_value": 100446.87,
-        "equity_only_value": 102470.19,
-        "bond_only_value": 100188.83
+        "portfolio_value": 100401.26,
+        "equity_only_value": 102209.01,
+        "bond_only_value": 100170.82
       },
       {
         "date": "2026-09-18",
-        "portfolio_value": 100461.83,
-        "equity_only_value": 102385.01,
-        "bond_only_value": 100224.8
+        "portfolio_value": 100416.24,
+        "equity_only_value": 102124.04,
+        "bond_only_value": 100206.78
       },
       {
         "date": "2026-09-21",
-        "portfolio_value": 100523.97,
-        "equity_only_value": 102574.29,
-        "bond_only_value": 100278.75
+        "portfolio_value": 100478.31,
+        "equity_only_value": 102312.85,
+        "bond_only_value": 100260.72
       },
       {
         "date": "2026-09-22",
-        "portfolio_value": 100565.15,
-        "equity_only_value": 102602.69,
-        "bond_only_value": 100332.7
+        "portfolio_value": 100519.47,
+        "equity_only_value": 102341.17,
+        "bond_only_value": 100314.66
       },
       {
         "date": "2026-09-23",
-        "portfolio_value": 100525.49,
-        "equity_only_value": 102167.33,
-        "bond_only_value": 100350.69
+        "portfolio_value": 100479.95,
+        "equity_only_value": 101906.92,
+        "bond_only_value": 100332.64
       },
       {
         "date": "2026-09-24",
-        "portfolio_value": 100610.54,
-        "equity_only_value": 102337.69,
-        "bond_only_value": 100440.61
+        "portfolio_value": 100564.93,
+        "equity_only_value": 102076.84,
+        "bond_only_value": 100422.55
       },
       {
         "date": "2026-09-28",
-        "portfolio_value": 100564.83,
-        "equity_only_value": 102138.94,
-        "bond_only_value": 100404.64
+        "portfolio_value": 100519.29,
+        "equity_only_value": 101878.6,
+        "bond_only_value": 100386.59
       },
       {
         "date": "2026-09-29",
-        "portfolio_value": 100616.85,
-        "equity_only_value": 102072.69,
-        "bond_only_value": 100485.57
+        "portfolio_value": 100571.32,
+        "equity_only_value": 101812.52,
+        "bond_only_value": 100467.5
       },
       {
         "date": "2026-09-30",
-        "portfolio_value": 100737.99,
-        "equity_only_value": 103501.8,
-        "bond_only_value": 100413.63
+        "portfolio_value": 100692.03,
+        "equity_only_value": 103237.99,
+        "bond_only_value": 100395.58
       },
       {
         "date": "2026-10-08",
-        "portfolio_value": 100887.92,
-        "equity_only_value": 104618.59,
-        "bond_only_value": 100431.62
+        "portfolio_value": 100841.61,
+        "equity_only_value": 104351.93,
+        "bond_only_value": 100413.56
       },
       {
         "date": "2026-10-09",
-        "portfolio_value": 100897.82,
-        "equity_only_value": 104372.52,
-        "bond_only_value": 100485.57
+        "portfolio_value": 100851.58,
+        "equity_only_value": 104106.49,
+        "bond_only_value": 100467.5
       },
       {
         "date": "2026-10-12",
-        "portfolio_value": 101175.84,
-        "equity_only_value": 106189.66,
-        "bond_only_value": 100566.5
+        "portfolio_value": 101129.04,
+        "equity_only_value": 105919.0,
+        "bond_only_value": 100548.41
       },
       {
         "date": "2026-10-13",
-        "portfolio_value": 101132.79,
-        "equity_only_value": 105659.66,
-        "bond_only_value": 100593.47
+        "portfolio_value": 101086.15,
+        "equity_only_value": 105390.35,
+        "bond_only_value": 100575.38
       },
       {
         "date": "2026-10-14",
-        "portfolio_value": 101243.76,
-        "equity_only_value": 106322.17,
-        "bond_only_value": 100638.43
+        "portfolio_value": 101196.91,
+        "equity_only_value": 106051.17,
+        "bond_only_value": 100620.34
       },
       {
         "date": "2026-10-15",
-        "portfolio_value": 101114.39,
-        "equity_only_value": 105072.88,
-        "bond_only_value": 100665.41
+        "portfolio_value": 101067.92,
+        "equity_only_value": 104805.06,
+        "bond_only_value": 100647.31
       },
       {
         "date": "2026-10-16",
-        "portfolio_value": 101176.95,
-        "equity_only_value": 105489.31,
-        "bond_only_value": 100683.39
+        "portfolio_value": 101130.35,
+        "equity_only_value": 105220.43,
+        "bond_only_value": 100665.29
       },
       {
         "date": "2026-10-19",
-        "portfolio_value": 101354.13,
-        "equity_only_value": 106899.49,
-        "bond_only_value": 100692.38
+        "portfolio_value": 101307.09,
+        "equity_only_value": 106627.02,
+        "bond_only_value": 100674.28
       },
       {
         "date": "2026-10-20",
-        "portfolio_value": 101267.41,
-        "equity_only_value": 105754.31,
-        "bond_only_value": 100755.33
+        "portfolio_value": 101220.72,
+        "equity_only_value": 105484.75,
+        "bond_only_value": 100737.21
       },
       {
         "date": "2026-10-21",
-        "portfolio_value": 101144.75,
-        "equity_only_value": 104732.16,
-        "bond_only_value": 100755.33
+        "portfolio_value": 101098.37,
+        "equity_only_value": 104465.21,
+        "bond_only_value": 100737.21
       },
       {
         "date": "2026-10-22",
-        "portfolio_value": 101046.56,
-        "equity_only_value": 103861.44,
-        "bond_only_value": 100764.32
+        "portfolio_value": 101000.45,
+        "equity_only_value": 103596.71,
+        "bond_only_value": 100746.2
       },
       {
         "date": "2026-10-23",
-        "portfolio_value": 101009.7,
-        "equity_only_value": 103501.8,
-        "bond_only_value": 100773.31
+        "portfolio_value": 100963.69,
+        "equity_only_value": 103237.99,
+        "bond_only_value": 100755.19
       },
       {
         "date": "2026-10-26",
-        "portfolio_value": 101185.83,
-        "equity_only_value": 104864.66,
-        "bond_only_value": 100791.3
+        "portfolio_value": 101139.4,
+        "equity_only_value": 104597.38,
+        "bond_only_value": 100773.17
       },
       {
         "date": "2026-10-27",
-        "portfolio_value": 101293.3,
-        "equity_only_value": 105536.63,
-        "bond_only_value": 100827.26
+        "portfolio_value": 101246.67,
+        "equity_only_value": 105267.63,
+        "bond_only_value": 100809.13
       },
       {
         "date": "2026-10-28",
-        "portfolio_value": 101262.12,
-        "equity_only_value": 105224.3,
-        "bond_only_value": 100836.26
+        "portfolio_value": 101215.58,
+        "equity_only_value": 104956.1,
+        "bond_only_value": 100818.12
       },
       {
         "date": "2026-10-29",
-        "portfolio_value": 101450.65,
-        "equity_only_value": 106729.13,
-        "bond_only_value": 100845.25
+        "portfolio_value": 101403.65,
+        "equity_only_value": 106457.09,
+        "bond_only_value": 100827.11
       },
       {
         "date": "2026-10-30",
-        "portfolio_value": 101418.69,
-        "equity_only_value": 107382.17,
-        "bond_only_value": 100692.38
+        "portfolio_value": 101371.51,
+        "equity_only_value": 107108.47,
+        "bond_only_value": 100674.28
       },
       {
         "date": "2026-11-02",
-        "portfolio_value": 101324.15,
-        "equity_only_value": 106776.45,
-        "bond_only_value": 100656.42
+        "portfolio_value": 101277.16,
+        "equity_only_value": 106504.3,
+        "bond_only_value": 100638.32
       },
       {
         "date": "2026-11-03",
-        "portfolio_value": 101414.88,
-        "equity_only_value": 106994.13,
-        "bond_only_value": 100746.34
+        "portfolio_value": 101367.81,
+        "equity_only_value": 106721.42,
+        "bond_only_value": 100728.22
       },
       {
         "date": "2026-11-04",
-        "portfolio_value": 101403.73,
-        "equity_only_value": 106492.52,
-        "bond_only_value": 100809.28
+        "portfolio_value": 101356.8,
+        "equity_only_value": 106221.09,
+        "bond_only_value": 100791.15
       },
       {
         "date": "2026-11-05",
-        "portfolio_value": 101314.72,
-        "equity_only_value": 105593.41,
-        "bond_only_value": 100836.26
+        "portfolio_value": 101268.06,
+        "equity_only_value": 105324.27,
+        "bond_only_value": 100818.12
       },
       {
         "date": "2026-11-06",
-        "portfolio_value": 101475.75,
-        "equity_only_value": 106634.49,
-        "bond_only_value": 100890.21
+        "portfolio_value": 101428.77,
+        "equity_only_value": 106362.69,
+        "bond_only_value": 100872.07
       },
       {
         "date": "2026-11-09",
-        "portfolio_value": 101538.84,
-        "equity_only_value": 107041.45,
-        "bond_only_value": 100908.19
+        "portfolio_value": 101491.73,
+        "equity_only_value": 106768.62,
+        "bond_only_value": 100890.05
       },
       {
         "date": "2026-11-10",
-        "portfolio_value": 101463.69,
-        "equity_only_value": 106625.02,
-        "bond_only_value": 100872.22
+        "portfolio_value": 101416.71,
+        "equity_only_value": 106353.25,
+        "bond_only_value": 100854.09
       },
       {
         "date": "2026-11-11",
-        "portfolio_value": 101356.64,
-        "equity_only_value": 106047.7,
-        "bond_only_value": 100818.27
+        "portfolio_value": 101309.85,
+        "equity_only_value": 105777.4,
+        "bond_only_value": 100800.14
       },
       {
         "date": "2026-11-12",
-        "portfolio_value": 101289.77,
-        "equity_only_value": 105962.52,
-        "bond_only_value": 100737.34
+        "portfolio_value": 101243.02,
+        "equity_only_value": 105692.44,
+        "bond_only_value": 100719.23
       },
       {
         "date": "2026-11-13",
-        "portfolio_value": 101340.73,
-        "equity_only_value": 107173.95,
-        "bond_only_value": 100602.46
+        "portfolio_value": 101293.62,
+        "equity_only_value": 106900.78,
+        "bond_only_value": 100584.37
       },
       {
         "date": "2026-11-16",
-        "portfolio_value": 101454.76,
-        "equity_only_value": 108924.85,
-        "bond_only_value": 100467.58
+        "portfolio_value": 101407.13,
+        "equity_only_value": 108647.22,
+        "bond_only_value": 100449.52
       },
       {
         "date": "2026-11-17",
-        "portfolio_value": 101533.61,
-        "equity_only_value": 108991.1,
-        "bond_only_value": 100566.5
+        "portfolio_value": 101485.95,
+        "equity_only_value": 108713.3,
+        "bond_only_value": 100548.41
       },
       {
         "date": "2026-11-18",
-        "portfolio_value": 101603.08,
-        "equity_only_value": 109293.96,
-        "bond_only_value": 100611.46
+        "portfolio_value": 101555.33,
+        "equity_only_value": 109015.39,
+        "bond_only_value": 100593.37
       },
       {
         "date": "2026-11-19",
-        "portfolio_value": 101646.63,
-        "equity_only_value": 109170.93,
-        "bond_only_value": 100692.38
+        "portfolio_value": 101598.9,
+        "equity_only_value": 108892.66,
+        "bond_only_value": 100674.28
       },
       {
         "date": "2026-11-20",
-        "portfolio_value": 101691.54,
-        "equity_only_value": 109492.71,
-        "bond_only_value": 100701.38
+        "portfolio_value": 101643.71,
+        "equity_only_value": 109213.63,
+        "bond_only_value": 100683.27
       },
       {
         "date": "2026-11-23",
-        "portfolio_value": 101537.51,
-        "equity_only_value": 108366.46,
-        "bond_only_value": 100674.4
+        "portfolio_value": 101490.02,
+        "equity_only_value": 108090.25,
+        "bond_only_value": 100656.3
       },
       {
         "date": "2026-11-24",
-        "portfolio_value": 101493.83,
-        "equity_only_value": 107950.03,
-        "bond_only_value": 100683.39
+        "portfolio_value": 101446.47,
+        "equity_only_value": 107674.88,
+        "bond_only_value": 100665.29
       },
       {
         "date": "2026-11-25",
-        "portfolio_value": 101402.92,
-        "equity_only_value": 107808.06,
-        "bond_only_value": 100575.49
+        "portfolio_value": 101355.62,
+        "equity_only_value": 107533.28,
+        "bond_only_value": 100557.4
       },
       {
         "date": "2026-11-26",
-        "portfolio_value": 101428.04,
-        "equity_only_value": 108555.74,
-        "bond_only_value": 100485.57
+        "portfolio_value": 101380.52,
+        "equity_only_value": 108279.05,
+        "bond_only_value": 100467.5
       },
       {
         "date": "2026-11-27",
-        "portfolio_value": 101277.31,
-        "equity_only_value": 107561.99,
-        "bond_only_value": 100440.61
+        "portfolio_value": 101230.11,
+        "equity_only_value": 107287.83,
+        "bond_only_value": 100422.55
       },
       {
         "date": "2026-11-30",
-        "portfolio_value": 101301.56,
-        "equity_only_value": 107145.56,
-        "bond_only_value": 100539.52
+        "portfolio_value": 101254.47,
+        "equity_only_value": 106872.46,
+        "bond_only_value": 100521.44
       },
       {
         "date": "2026-12-01",
-        "portfolio_value": 101381.45,
-        "equity_only_value": 107325.38,
-        "bond_only_value": 100620.45
+        "portfolio_value": 101334.29,
+        "equity_only_value": 107051.83,
+        "bond_only_value": 100602.36
       },
       {
         "date": "2026-12-02",
-        "portfolio_value": 101346.97,
-        "equity_only_value": 106748.06,
-        "bond_only_value": 100665.41
+        "portfolio_value": 101299.98,
+        "equity_only_value": 106475.97,
+        "bond_only_value": 100647.31
       },
       {
         "date": "2026-12-03",
-        "portfolio_value": 101344.79,
-        "equity_only_value": 106625.02,
-        "bond_only_value": 100683.39
+        "portfolio_value": 101297.84,
+        "equity_only_value": 106353.25,
+        "bond_only_value": 100665.29
       },
       {
         "date": "2026-12-04",
-        "portfolio_value": 101407.26,
-        "equity_only_value": 107145.56,
-        "bond_only_value": 100683.39
+        "portfolio_value": 101360.15,
+        "equity_only_value": 106872.46,
+        "bond_only_value": 100665.29
       },
       {
         "date": "2026-12-07",
-        "portfolio_value": 101587.57,
-        "equity_only_value": 107571.46,
-        "bond_only_value": 100863.23
+        "portfolio_value": 101540.31,
+        "equity_only_value": 107297.27,
+        "bond_only_value": 100845.1
       },
       {
         "date": "2026-12-08",
-        "portfolio_value": 101570.63,
-        "equity_only_value": 107325.38,
-        "bond_only_value": 100881.22
+        "portfolio_value": 101523.44,
+        "equity_only_value": 107051.83,
+        "bond_only_value": 100863.08
       },
       {
         "date": "2026-12-09",
-        "portfolio_value": 101572.77,
-        "equity_only_value": 106871.1,
-        "bond_only_value": 100962.14
+        "portfolio_value": 101525.71,
+        "equity_only_value": 106598.7,
+        "bond_only_value": 100943.99
       },
       {
         "date": "2026-12-10",
-        "portfolio_value": 101649.86,
-        "equity_only_value": 107041.45,
-        "bond_only_value": 101043.07
+        "portfolio_value": 101602.74,
+        "equity_only_value": 106768.62,
+        "bond_only_value": 101024.9
       },
       {
         "date": "2026-12-11",
-        "portfolio_value": 101686.07,
-        "equity_only_value": 106871.1,
-        "bond_only_value": 101124.0
+        "portfolio_value": 101638.98,
+        "equity_only_value": 106598.7,
+        "bond_only_value": 101105.82
       },
       {
         "date": "2026-12-14",
-        "portfolio_value": 101815.83,
-        "equity_only_value": 107571.46,
-        "bond_only_value": 101186.94
+        "portfolio_value": 101768.53,
+        "equity_only_value": 107297.27,
+        "bond_only_value": 101168.75
       },
       {
         "date": "2026-12-15",
-        "portfolio_value": 101835.43,
-        "equity_only_value": 107420.03,
-        "bond_only_value": 101240.9
+        "portfolio_value": 101788.16,
+        "equity_only_value": 107146.23,
+        "bond_only_value": 101222.69
       },
       {
         "date": "2026-12-16",
-        "portfolio_value": 101693.6,
-        "equity_only_value": 106643.95,
-        "bond_only_value": 101168.96
+        "portfolio_value": 101646.58,
+        "equity_only_value": 106372.13,
+        "bond_only_value": 101150.77
       },
       {
         "date": "2026-12-17",
-        "portfolio_value": 101636.82,
-        "equity_only_value": 106170.74,
-        "bond_only_value": 101168.96
+        "portfolio_value": 101589.94,
+        "equity_only_value": 105900.12,
+        "bond_only_value": 101150.77
       },
       {
         "date": "2026-12-18",
-        "portfolio_value": 101566.06,
-        "equity_only_value": 106577.7,
-        "bond_only_value": 100998.11
+        "portfolio_value": 101519.08,
+        "equity_only_value": 106306.05,
+        "bond_only_value": 100979.95
       },
       {
         "date": "2026-12-21",
-        "portfolio_value": 101436.4,
-        "equity_only_value": 105706.98,
-        "bond_only_value": 100962.14
+        "portfolio_value": 101389.69,
+        "equity_only_value": 105437.55,
+        "bond_only_value": 100943.99
       },
       {
         "date": "2026-12-22",
-        "portfolio_value": 101624.37,
-        "equity_only_value": 106577.7,
-        "bond_only_value": 101079.04
+        "portfolio_value": 101577.38,
+        "equity_only_value": 106306.05,
+        "bond_only_value": 101060.86
       },
       {
         "date": "2026-12-23",
-        "portfolio_value": 101790.06,
-        "equity_only_value": 107420.03,
-        "bond_only_value": 101168.96
+        "portfolio_value": 101742.8,
+        "equity_only_value": 107146.23,
+        "bond_only_value": 101150.77
       },
       {
         "date": "2026-12-24",
-        "portfolio_value": 101741.22,
-        "equity_only_value": 107013.06,
-        "bond_only_value": 101168.96
+        "portfolio_value": 101694.09,
+        "equity_only_value": 106740.3,
+        "bond_only_value": 101150.77
       },
       {
         "date": "2026-12-25",
-        "portfolio_value": 101784.8,
-        "equity_only_value": 107533.6,
-        "bond_only_value": 101141.98
+        "portfolio_value": 101737.51,
+        "equity_only_value": 107259.51,
+        "bond_only_value": 101123.8
+      },
+      {
+        "date": "2026-12-28",
+        "portfolio_value": 101826.27,
+        "equity_only_value": 107618.24,
+        "bond_only_value": 101186.73
       }
     ]
   }
